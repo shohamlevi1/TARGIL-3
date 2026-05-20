@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Management Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">BizControl</div>
+        <div class="user-status">Welcome back, <strong>Manager</strong></div>
+    </header>
+
+    <div class="dashboard-layout">
+        
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#" class="active">Overview</a></li>
+                    <li><a href="#">Analytics</a></li>
+                    <li><a href="#">Inventory</a></li>
+                    <li><a href="#">Users</a></li>
+                    <li><a href="#">Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            
+            <section class="stats-cards-section">
+                <div class="stat-card">
+                    <h3>Active Users</h3>
+                    <p class="stat-value">1,482</p>
+                    <span class="stat-trend positive">+12% this week</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Monthly Revenue</h3>
+                    <p class="stat-value">$24,500</p>
+                    <span class="stat-trend positive">+8% vs last month</span>
+                </div>
+                <div class="stat-card">
+                    <h3>Open Tickets</h3>
+                    <p class="stat-value">14</p>
+                    <span class="stat-trend negative">-3 urgent</span>
+                </div>
+            </section>
+
+            <section class="form-section">
+                <h2>Account & System Settings</h2>
+                
+                <form class="settings-form">
+                    
+                    <div class="form-field">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" placeholder="John Doe" required minlength="4">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="userEmail">Email Address</label>
+                        <input type="email" id="userEmail" placeholder="manager@bizcontrol.com" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="sessionTimeout">Session Timeout (Minutes)</label>
+                        <input type="number" id="sessionTimeout" min="5" max="120" value="30" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="userRole">Default Dashboard View</label>
+                        <select id="userRole" required>
+                            <option value="">-- Choose an option --</option>
+                            <option value="all">Full Overview</option>
+                            <option value="sales">Sales & Revenue Only</option>
+                            <option value="tech">Technical Analytics</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field checkbox-field">
+                        <input type="checkbox" id="emailNotifications">
+                        <label for="emailNotifications">Receive daily summary reports via email</label>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Save Configurations</button>
+                </form>
+            </section>
+
+        </main>
+    </div>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 BizControl Dashboard Core. Built with clean CSS.</p>
+    </footer>
+
+</body>
+</html>

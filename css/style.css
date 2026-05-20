@@ -1,0 +1,278 @@
+/* ==========================================
+   הגדרות כלליות וטיפוגרפיה (Google Fonts)
+   ========================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif; /* דרישה: פונט חיצוני */
+    background-color: #f8fafc;
+    color: #1e293b;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ==========================================
+   היררכיה ומבנה (Layouts, Position, Sticky)
+   ========================================== */
+
+/* תפריט עליון נשאר קבוע בגלילה */
+.main-header {
+    position: sticky; /* דרישה: תפריט קבוע גלוי בעת גלילה */
+    top: 0;
+    z-index: 1000;
+    background-color: #ffffff;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05); /* דרישה: צלליות */
+}
+
+.logo {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #2563eb;
+}
+
+/* הגדרת גריד מרכזי: תפריט צד + תוכן */
+.dashboard-layout {
+    display: grid; /* דרישה: שימוש ב-CSS Grid */
+    grid-template-columns: 240px 1fr; /* חלוקה קבועה וגמישה */
+    flex: 1;
+}
+
+/* תפריט צד (Sidebar) */
+.sidebar {
+    background-color: #0f172a;
+    color: #94a3b8;
+    padding: 30px 20px;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+}
+
+.sidebar-nav li {
+    margin-bottom: 12px;
+}
+
+.sidebar-nav a {
+    color: #94a3b8;
+    text-decoration: none;
+    display: block;
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.2s ease; /* דרישה: Transitions */
+}
+
+/* אפקט הובר ומצב פעיל בתפריט */
+.sidebar-nav a:hover, .sidebar-nav a.active {
+    background-color: #1e293b;
+    color: #f8fafc;
+    padding-left: 20px; /* תנועה ויזואלית קלה בהובר */
+}
+
+/* אזור התוכן המרכזי */
+.main-content {
+    padding: 40px;
+}
+
+/* ==========================================
+   כרטיסיות מידע (CSS Grid & UI Effects)
+   ========================================== */
+.stats-cards-section {
+    display: grid; /* דרישה: שימוש ב-CSS Grid */
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* רספונסיביות מובנית */
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 12px; /* דרישה: עיגול פינות */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); /* דרישה: צלליות */
+    border: 1px solid #e2e8f0;
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* דרישה: אפקטים מעבר */
+}
+
+/* אפקט הובר על כרטיסיות */
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card h3 {
+    font-size: 0.9rem;
+    color: #64748b;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 5px;
+}
+
+.stat-trend {
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.stat-trend.positive { color: #16a34a; }
+.stat-trend.negative { color: #dc2626; }
+
+/* ==========================================
+   טפסים מתקדמים (Advanced Forms & Self Learning)
+   ========================================== */
+.form-section {
+    background-color: #ffffff;
+    padding: 35px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    max-width: 700px;
+}
+
+.form-section h2 {
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+    color: #0f172a;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.form-field label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #334155;
+}
+
+/* עיצוב שדות הקלט */
+.form-field input[type="text"],
+.form-field input[type="email"],
+.form-field input[type="number"],
+.form-field select {
+    padding: 12px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    background-color: #f8fafc;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease; /* אפקט מעבר */
+}
+
+/* 1. מצב פוקוס (Focus) */
+.form-field input:focus,
+.form-field select:focus {
+    border-color: #2563eb;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+/* 2. עיצוב מותאם אישית למצב Valid / Invalid (למידה עצמית) */
+/* משתמשים ב- :user-invalid כדי שהצבע ישתנה רק אחרי שהמשתמש מקליד, ולא בטעינה ראשונית */
+.form-field input:user-invalid,
+.form-field select:user-invalid {
+    border-color: #ef4444;
+    background-color: #fef2f2;
+}
+
+.form-field input:user-valid,
+.form-field select:user-valid {
+    border-color: #22c55e;
+    background-color: #f0fdf4;
+}
+
+/* שדה ה-Checkbox */
+.checkbox-field {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    margin-top: 25px;
+    margin-bottom: 25px;
+}
+
+.checkbox-field input {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.checkbox-field label {
+    margin-bottom: 0;
+    cursor: pointer;
+}
+
+/* כפתור שליחה */
+.submit-btn {
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    padding: 14px 28px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.submit-btn:hover {
+    background-color: #1d4ed8;
+}
+
+.submit-btn:active {
+    transform: scale(0.98);
+}
+
+/* Footer */
+.main-footer {
+    background-color: #ffffff;
+    padding: 20px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #64748b;
+    border-top: 1px solid #e2e8f0;
+    margin-top: auto;
+}
+
+/* ==========================================
+   רספונסיביות בסיסית (Mobile Layout)
+   ========================================== */
+@media (max-width: 768px) {
+    .dashboard-layout {
+        grid-template-columns: 1fr; /* הופך לטור אחד במובייל */
+    }
+    
+    .sidebar {
+        padding: 15px;
+    }
+    
+    .sidebar-nav ul {
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+    }
+    
+    .sidebar-nav li {
+        margin-bottom: 0;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+}
